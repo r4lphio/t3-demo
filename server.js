@@ -1,10 +1,11 @@
-// Serves this folder on http://localhost:4173. Static files only.
+// Serves this folder on http://localhost:4173, or on $PORT when set. Static files only.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
 const root = import.meta.dirname;
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const port = Number(process.env.PORT) || 4173;
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 
 createServer(async (req, res) => {
   const path = normalize(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
@@ -15,4 +16,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(4173, () => console.log("http://localhost:4173"));
+}).listen(port, () => console.log(`http://localhost:${port}`));

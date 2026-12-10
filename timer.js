@@ -16,6 +16,12 @@ export function tick(state) {
   return { ...state, remaining, running: remaining > 0 };
 }
 
+/** Pauses or resumes the current speaker's clock. A finished clock stays stopped. */
+export function togglePause(state) {
+  if (state.remaining === 0) return state;
+  return { ...state, running: !state.running };
+}
+
 /** Moves to the next speaker and resets the clock. */
 export function nextSpeaker(state) {
   const index = (state.index + 1) % state.speakers.length;
